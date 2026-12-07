@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092c20">
+<title>🎄 Christmas World – Magiczne Święta</title>
+<meta name="description" content="Magiczna strona świąteczna. Muzyka, śnieg, przepisy, tradycje, quizy i prezenty.">
+
+<style>
+:root {
+ --bg:#071c16;
+ --panel:#103629;
+ --text:#fff8e9;
+ --red:#d83d48;
+ --gold:#f5ce75;
+ --green:#1d704b;
+ --muted:#d0dfd4;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+body.light {
+ --bg:#e8f4eb;
+ --panel:#fff;
+ --text:#173d2b;
+ --muted:#526d5b;
+}
+#snow {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:50;
+}
+header {
+ min-height:650px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:35px 20px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(#00150c66,#00150cbb),
+ url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1800")
+ center/cover;
+}
+header h1 {
+ font-size:clamp(45px,9vw,100px);
+ margin:0;
+ color:#ffe6a5;
+ text-shadow:0 4px 20px #000;
+}
+header p {
+ font-size:22px;
+ color:white;
+ text-shadow:0 2px 8px black;
+}
+header button {margin:8px}
+.lights {
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ padding:17px;
+ background:#10251c;
+}
+.bulb {
+ width:14px;
+ height:20px;
+ border-radius:50%;
+ background:#ffdf71;
+ box-shadow:0 0 15px #ffdf71;
+ animation:blink 1.5s infinite alternate;
+}
+.bulb:nth-child(2n) {
+ background:#f55;
+ box-shadow:0 0 15px #f55;
+ animation-delay:.5s;
+}
+.bulb:nth-child(3n) {
+ background:#73e8a4;
+ box-shadow:0 0 15px #73e8a4;
+ animation-delay:1s;
+}
+@keyframes blink {
+ from {opacity:.4}
+ to {opacity:1}
+}
+nav {
+ position:sticky;
+ top:0;
+ z-index:40;
+ background:#09271e;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:7px;
+ padding:12px;
+ box-shadow:0 3px 15px #0005;
+}
+nav a {
+ color:white;
+ text-decoration:none;
+ padding:10px;
+ font-size:14px;
+}
+nav a:hover {color:var(--gold)}
+button {
+ border:0;
+ padding:12px 18px;
+ border-radius:25px;
+ background:var(--red);
+ color:white;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+ transition:.2s;
+}
+button:hover {transform:scale(1.05);filter:brightness(1.15)}
+.container {max-width:1150px;margin:auto;padding:20px}
+section {padding:40px 0}
+h2 {
+ color:var(--gold);
+ font-size:30px;
+ border-bottom:2px solid #d6aa59;
+ padding-bottom:12px;
+}
+p {line-height:1.75;color:var(--muted)}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+.card {
+ background:var(--panel);
+ border:1px solid #ffffff20;
+ border-radius:18px;
+ padding:20px;
+ box-shadow:0 6px 20px #0002;
+}
+.card img {
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ border-radius:12px;
+}
+.card h3 {color:var(--gold)}
+.emoji {font-size:48px}
+.hero {
+ background:linear-gradient(120deg,#174a34,#662b35);
+ border-radius:20px;
+ padding:30px;
+}
+input,textarea {
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid #aaa;
+ margin:7px 0;
+ font-size:16px;
+}
+#countdown {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+.time {
+ background:#174a34;
+ padding:18px 5px;
+ border-radius:12px;
+ text-align:center;
+}
+.time strong {
+ display:block;
+ color:var(--gold);
+ font-size:clamp(22px,5vw,36px);
+}
+.time span {font-size:13px}
+#musicStatus {color:var(--gold)}
+footer {
+ text-align:center;
+ background:#04120d;
+ padding:40px;
+ color:white;
+}
+#giftResult {
+ font-size:25px;
+ text-align:center;
+ margin:20px;
+}
+.recipe {
+ margin:10px 0;
+ padding:15px;
+ background:#1b4936;
+ border-radius:12px;
+}
+.gallery img {
+ height:210px;
+}
+.small {font-size:13px}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<header>
+ <div style="font-size:60px">🎄 ✨ 🎅</div>
+ <h1>CHRISTMAS WORLD</h1>
+ <p>Witaj w magicznym świecie Świąt Bożego Narodzenia!</p>
+ <p>Niech magia Świąt będzie z Tobą! ❤️</p>
+ <button onclick="document.getElementById('count').scrollIntoView()">ODKRYJ MAGIĘ ŚWIĄT</button>
+ <button onclick="toggleMusic()">🎵 Włącz muzykę</button>
+</header>
+
+<div class="lights">
+ <div class="bulb"></div><div class="bulb"></div>
+ <div class="bulb"></div><div class="bulb"></div>
+ <div class="bulb"></div><div class="bulb"></div>
+ <div class="bulb"></div><div class="bulb"></div>
+ <div class="bulb"></div><div class="bulb"></div>
+ <div class="bulb"></div><div class="bulb"></div>
+ <div class="bulb"></div><div class="bulb"></div>
+</div>
+
+<nav>
+ <a href="#count">Odliczanie</a>
+ <a href="#historia">Historia</a>
+ <a href="#tradycje">Tradycje</a>
+ <a href="#potrawy">Potrawy</a>
+ <a href="#prezenty">Prezenty</a>
+ <a href="#quiz">Quiz</a>
+ <a href="#galeria">Galeria</a>
+ <button onclick="toggleMusic()">🎵</button>
+ <button onclick="document.body.classList.toggle('light')">🌙</button>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+ <h2>✨ Witaj w świątecznej krainie!</h2>
+ <p>
+ Święta Bożego Narodzenia to wyjątkowy czas pełen rodzinnego
+ ciepła, pięknych tradycji, dekorowania choinki, prezentów,
+ kolęd i pysznego jedzenia.
+ </p>
+ <p>
+ Przygotuj się na magiczną podróż przez świąteczne zwyczaje,
+ historię, przepisy i niesamowite atrakcje!
+ </p>
+</section>
+
+<section id="count">
+ <h2>⏳ Odliczanie do Wigilii</h2>
+ <div id="countdown">
+  <div class="time"><strong id="days">0</strong><span>DNI</span></div>
+  <div class="time"><strong id="hours">0</strong><span>GODZIN</span></div>
+  <div class="time"><strong id="minutes">0</strong><span>MINUT</span></div>
+  <div class="time"><strong id="seconds">0</strong><span>SEKUND</span></div>
+ </div>
+ <p id="countText"></p>
+</section>
+
+<section id="historia">
+ <h2>📜 Historia Świąt Bożego Narodzenia</h2>
+ <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200"
+ style="width:100%;height:300px;object-fit:cover;border-radius:15px"
+ alt="Świąteczna choinka">
+ <p>
+ Boże Narodzenie to chrześcijańskie święto upamiętniające narodziny
+ Jezusa Chrystusa. Obchodzone jest 25 grudnia w wielu tradycjach
+ chrześcijańskich.
+ </p>
+ <p>
+ Z biegiem wieków święta zyskały wiele zwyczajów, takich jak
+ ubieranie choinki, przygotowywanie uroczystej kolacji, śpiewanie
+ kolęd i obdarowywanie bliskich prezentami.
+ </p>
+ <p>
+ W Polsce szczególne znaczenie ma Wigilia obchodzona 24 grudnia.
+ To czas rodzinnych spotkań, dzielenia się opłatkiem i wspólnego
+ świętowania.
+ </p>
+</section>
+
+<section id="tradycje">
+ <h2>🎄 Polskie tradycje świąteczne</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🎄</div>
+   <h3>Choinka</h3>
+   <p>Drzewko dekorowane bombkami, lampkami, łańcuchami i gwiazdą.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🍽️</div>
+   <h3>Wigilijna kolacja</h3>
+   <p>Uroczysty posiłek, podczas którego rodziny spotykają się przy stole.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🕯️</div>
+   <h3>Puste miejsce</h3>
+   <p>Dodatkowe nakrycie symbolizuje pamięć o nieobecnych i gotowość przyjęcia gościa.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">❤️</div>
+   <h3>Opłatek</h3>
+   <p>Dzielenie się opłatkiem i składanie sobie życzeń.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🎁</div>
+   <h3>Prezenty</h3>
+   <p>Obdarowywanie bliskich podarunkami.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🎶</div>
+   <h3>Kolędy</h3>
+   <p>Śpiewanie tradycyjnych pieśni bożonarodzeniowych.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">⭐</div>
+   <h3>Pierwsza gwiazdka</h3>
+   <p>Wypatrywanie pierwszej gwiazdy przed rozpoczęciem wieczerzy wigilijnej.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🌾</div>
+   <h3>Siano pod obrusem</h3>
+   <p>Nawiązuje do tradycji i symboliki narodzin Jezusa w Betlejem.</p>
+  </div>
+ </div>
+</section>
+
+<section id="potrawy">
+ <h2>🍪 Świąteczne potrawy</h2>
+ <div class="grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600" alt="Pierogi">
+   <h3>🥟 Pierogi</h3>
+   <p>Popularne są pierogi z kapustą i grzybami.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?w=600" alt="Zupa">
+   <h3>🍲 Barszcz czerwony</h3>
+   <p>Aromatyczna zupa często podawana z uszkami.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?w=600" alt="Ciasto">
+   <h3>🍰 Makowiec</h3>
+   <p>Ciasto z aromatycznym nadzieniem makowym.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=600" alt="Pierniczki">
+   <h3>🍪 Pierniczki</h3>
+   <p>Korzenne ciasteczka dekorowane lukrem.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600" alt="Ryba">
+   <h3>🐟 Ryby</h3>
+   <p>Na polskich stołach wigilijnych często pojawia się karp.</p>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Sałatka">
+   <h3>🥗 Sałatki</h3>
+   <p>Sałatka jarzynowa to popularny element świątecznego menu.</p>
+  </div>
+ </div>
+
+ <h3 style="color:var(--gold)">🍪 Szybki przepis na pierniczki</h3>
+ <div class="recipe">
+  <b>Składniki:</b>
+  <ul>
+   <li>300 g mąki</li>
+   <li>100 g miodu</li>
+   <li>100 g masła</li>
+   <li>80 g cukru</li>
+   <li>1 jajko</li>
+   <li>2 łyżeczki przyprawy korzennej</li>
+  </ul>
+  <b>Przygotowanie:</b>
+  <ol>
+   <li>Połącz składniki i zagnieć ciasto.</li>
+   <li>Rozwałkuj na blacie.</li>
+   <li>Wytnij świąteczne kształty.</li>
+   <li>Piecz w 180°C przez około 8–12 minut.</li>
+   <li>Po ostudzeniu udekoruj lukrem.</li>
+  </ol>
+  <p>Przy korzystaniu z piekarnika poproś dorosłego o pomoc.</p>
+ </div>
+</section>
+
+<section id="prezenty">
+ <h2>🎁 Fabryka prezentów Mikołaja</h2>
+ <p>Kliknij prezent i sprawdź, co ukrywa!</p>
+ <div class="grid">
+  <div class="card" style="text-align:center">
+   <div class="emoji">🎁</div>
+   <button onclick="openGift(0)">OTWÓRZ</button>
+  </div>
+  <div class="card" style="text-align:center">
+   <div class="emoji">🎁</div>
+   <button onclick="openGift(1)">OTWÓRZ</button>
+  </div>
+  <div class="card" style="text-align:center">
+   <div class="emoji">🎁</div>
+   <button onclick="openGift(2)">OTWÓRZ</button>
+  </div>
+ </div>
+ <div id="giftResult"></div>
+</section>
+
+<section>
+ <h2>📝 Lista prezentów</h2>
+ <div class="card">
+  <input id="giftInput" placeholder="Wpisz prezent...">
+  <button onclick="addGift()">DODAJ PREZENT</button>
+  <ul id="giftList"></ul>
+ </div>
+</section>
+
+<section>
+ <h2>💌 Generator świątecznych życzeń</h2>
+ <div class="card">
+  <input id="person" placeholder="Dla kogo są życzenia?">
+  <button onclick="generateWish()">STWÓRZ ŻYCZENIA</button>
+  <div id="wishResult"></div>
+  <button onclick="copyWish()">📋 KOPIUJ ŻYCZENIA</button>
+ </div>
+</section>
+
+<section>
+ <h2>🎅 Co robi Święty Mikołaj?</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🛷</div>
+   <h3>Sanie</h3>
+   <p>W opowieściach Mikołaj podróżuje saniami ciągniętymi przez renifery.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🦌</div>
+   <h3>Renifery</h3>
+   <p>Renifery są nieodłącznym elementem świątecznych opowieści.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🏠</div>
+   <h3>Warsztat</h3>
+   <p>W świątecznych legendach Mikołaj przygotowuje prezenty z pomocą elfów.</p>
+  </div>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2>🧠 Świąteczny quiz</h2>
+ <div class="card">
+  <h3 id="question"></h3>
+  <div id="answers"></div>
+  <p id="quizResult"></p>
+  <p id="quizScore">Punkty: 0</p>
+  <button onclick="nextQuestion()">NASTĘPNE PYTANIE</button>
+ </div>
+</section>
+
+<section id="galeria">
+ <h2>📸 Świąteczna galeria</h2>
+ <div class="grid gallery">
+  <div class="card"><img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=700" alt="Choinka"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?w=700" alt="Prezenty"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?w=700" alt="Dekoracje"></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=700" alt="Świąteczne światła"></div>
+ </div>
+</section>
+
+<section>
+ <h2>❤️ Świąteczna wiadomość</h2>
+ <div class="hero" style="text-align:center">
+  <div style="font-size:55px">🎄✨🎅</div>
+  <h3>Niech te Święta będą magiczne!</h3>
+  <p>Dużo zdrowia, radości, rodzinnego ciepła, wymarzonych prezentów i niezapomnianych chwil!</p>
+  <button onclick="alert('WESOŁYCH ŚWIĄT! 🎄❤️')">WYŚLIJ ŚWIĄTECZNE POZDROWIENIE</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h2>🎄 CHRISTMAS WORLD 🎄</h2>
+ <p>Stworzone z magii Świąt Bożego Narodzenia.</p>
+ <p>Wesołych Świąt! ❤️</p>
+ <p>© 2026 Christmas World</p>
+</footer>
+
+<script>
+
+// ŚNIEG
+const snow=document.getElementById("snow");
+const sctx=snow.getContext("2d");
+let flakes=[];
+
+function resizeSnow(){
+ snow.width=window.innerWidth;
+ snow.height=window.innerHeight;
+ flakes=Array.from({length:100},()=>({
+  x:Math.random()*snow.width,
+  y:Math.random()*snow.height,
+  r:Math.random()*3+1,
+  v:Math.random()*1.5+.5
+ }));
+}
+window.addEventListener("resize",resizeSnow);
+resizeSnow();
+
+function drawSnow(){
+ sctx.clearRect(0,0,snow.width,snow.height);
+ sctx.fillStyle="white";
+ sctx.beginPath();
+ flakes.forEach(f=>{
+  sctx.moveTo(f.x,f.y);
+  sctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  f.y+=f.v;
+  f.x+=Math.sin(f.y/30)*.4;
+  if(f.y>snow.height){
+   f.y=-5;
+   f.x=Math.random()*snow.width;
+  }
+ });
+ sctx.fill();
+ requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+// ODLICZANIE
+function countdown(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let target=new Date(year,11,24,16,0,0);
+ if(now>=target)target=new Date(year+1,11,24,16,0,0);
+ let diff=target-now;
+
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff/3600000)%24;
+ const m=Math.floor(diff/60000)%60;
+ const s=Math.floor(diff/1000)%60;
+
+ document.getElementById("days").textContent=d;
+ document.getElementById("hours").textContent=h;
+ document.getElementById("minutes").textContent=m;
+ document.getElementById("seconds").textContent=s;
+ document.getElementById("countText").textContent=
+ "Do Wigilii pozostało "+d+" dni!";
+}
+countdown();
+setInterval(countdown,1000);
+
+// MUZYKA
+// Muzyka generowana przez Web Audio API.
+// Nie wymaga pobierania pliku MP3.
+
+let audioCtx=null;
+let musicTimer=null;
+let musicOn=false;
+let noteIndex=0;
+let master=null;
+
+const melody=[
+ 523.25,659.25,783.99,659.25,
+ 587.33,698.46,880,698.46,
+ 659.25,783.99,1046.5,783.99,
+ 698.46,659.25,587.33,523.25
+];
+
+function playNote(freq){
+ if(!audioCtx||!master)return;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type="sine";
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.08,audioCtx.currentTime+.04);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.6);
+ osc.connect(gain);
+ gain.connect(master);
+ osc.start();
+ osc.stop(audioCtx.currentTime+.65);
+}
+
+async function toggleMusic(){
+ if(musicOn){
+  clearInterval(musicTimer);
+  musicOn=false;
+  document.getElementById("musicStatus").textContent="Muzyka wyłączona";
+  return;
+ }
+
+ try{
+  if(!audioCtx){
+   audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+   master=audioCtx.createGain();
+   master.gain.value=.5;
+   master.connect(audioCtx.destination);
+  }
+  await audioCtx.resume();
+  musicOn=true;
+  document.getElementById("musicStatus").textContent="🎵 Muzyka gra!";
+  playNote(melody[noteIndex++%melody.length]);
+  musicTimer=setInterval(()=>{
+   playNote(melody[noteIndex++%melody.length]);
+  },550);
+ }catch(e){
+  document.getElementById("musicStatus").textContent="Nie można uruchomić muzyki.";
+ }
+}
+
+// PREZENTY
+const gifts=[
+ "🎮 Życzę Ci nowej konsoli i mnóstwa świetnej zabawy!",
+ "🏎️ Niech spełni się Twoje największe marzenie!",
+ "🎁 Dużo szczęścia, zdrowia i niespodzianek!"
+];
+let opened=[];
+
+function openGift(i){
+ if(opened.includes(i)){
+  document.getElementById("giftResult").textContent="Ten prezent jest już otwarty! 🎁";
+  return;
+ }
+ opened.push(i);
+ document.getElementById("giftResult").textContent=gifts[i];
+}
+
+// LISTA PREZENTÓW
+function addGift(){
+ const input=document.getElementById("giftInput");
+ if(!input.value.trim())return;
+ const li=document.createElement("li");
+ li.textContent=input.value;
+ li.style.cursor="pointer";
+ li.title="Kliknij, aby oznaczyć jako kupiony";
+ li.onclick=()=>{
+  li.style.textDecoration=li.style.textDecoration==="line-through"?"none":"line-through";
+ };
+ document.getElementById("giftList").appendChild(li);
+ input.value="";
+}
+
+// ŻYCZENIA
+let currentWish="";
+
+function generateWish(){
+ const name=document.getElementById("person").value.trim()||"Przyjacielu";
+ const wishes=[
+  "życzę Ci magicznych Świąt, pełnych radości, miłości i ciepła!",
+  "niech każdy dzień przynosi szczęście, uśmiech i spełnienie marzeń!",
+  "życzę Ci pięknej choinki, wspaniałych prezentów i rodzinnej atmosfery!",
+  "niech magia Świąt wypełni Twój dom spokojem i szczęściem!"
+ ];
+ currentWish="Drogi/a "+name+", "+wishes[Math.floor(Math.random()*wishes.length)]+" 🎄❤️";
+ document.getElementById("wishResult").textContent=currentWish;
+}
+
+function copyWish(){
+ if(!currentWish)return;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(currentWish)
+   .then(()=>alert("Życzenia skopiowane! ❤️"))
+   .catch(()=>alert(currentWish));
+ }else{
+  alert(currentWish);
+ }
+}
+
+// QUIZ
+const questions=[
+ {q:"Kiedy obchodzimy Wigilię w Polsce?",a:["24 grudnia","25 grudnia","31 grudnia"],c:0},
+ {q:"Jakie drzewko dekorujemy na Święta?",a:["Palmę","Choinkę","Kaktusa"],c:1},
+ {q:"Co wkładamy pod obrus?",a:["Siano","Piasek","Kamienie"],c:0},
+ {q:"Jak nazywa się pomocnik Mikołaja?",a:["Elf","Smok","Pir at"],c:0},
+ {q:"Co tradycyjnie śpiewamy podczas Świąt?",a:["Kolędy","Hymny sportowe","Kołysanki"],c:0},
+ {q:"Jakie zwierzęta ciągną sanie Mikołaja w opowieściach?",a:["Lwy","Renifery","Słonie"],c:1},
+ {q:"Kiedy przypada pierwszy dzień Bożego Narodzenia?",a:["24 grudnia","25 grudnia","26 grudnia"],c:1}
+];
+
+let qi=0,quizPoints=0,answered=false;
+
+function showQuestion(){
+ const q=questions[qi];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("quizResult").textContent="";
+ answered=false;
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.textContent=a;
+  b.style.margin="5px";
+  b.onclick=()=>checkAnswer(i);
+  document.getElementById("answers").appendChild(b);
+ });
+}
+function checkAnswer(i){
+ if(answered)return;
+ answered=true;
+ const q=questions[qi];
+ if(i===q.c){
+  quizPoints++;
+  document.getElementById("quizResult").textContent="🎉 BRAWO! Poprawna odpowiedź!";
+ }else{
+  document.getElementById("quizResult").textContent="❄️ Niestety! Poprawna odpowiedź: "+q.a[q.c];
+ }
+ document.getElementById("quizScore").textContent="Punkty: "+quizPoints;
+}
+function nextQuestion(){
+ qi++;
+ if(qi>=questions.length){
+  alert("Koniec quizu! Twój wynik: "+quizPoints+"/"+questions.length);
+  qi=0;
+  quizPoints=0;
+  document.getElementById("quizScore").textContent="Punkty: 0";
+ }
+ showQuestion();
+}
+showQuestion();
+
+</script>
+
+</body>
+</html>
