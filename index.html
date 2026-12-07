@@ -731,5 +731,53 @@ showQuestion();
 
 </script>
 
+<audio id="christmasMusic" loop preload="auto">
+  <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<div id="musicPlayer">
+  <button onclick="playChristmas()">▶ ODTWÓRZ MUZYKĘ</button>
+  <button onclick="pauseChristmas()">⏸ PAUZA</button>
+  <button onclick="volumeChristmas()">🔊 GŁOŚNOŚĆ</button>
+</div>
+
+<style>
+#musicPlayer {
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:100;
+  background:#103629;
+  padding:12px;
+  border-radius:15px;
+  box-shadow:0 3px 15px #0008;
+}
+#musicPlayer button {
+  margin:3px;
+  font-size:12px;
+}
+</style>
+
+<script>
+const music = document.getElementById("christmasMusic");
+music.volume = 0.4;
+
+async function playChristmas() {
+  try {
+    await music.play();
+  } catch(error) {
+    alert("Nie udało się odtworzyć muzyki. Sprawdź plik christmas.mp3.");
+  }
+}
+
+function pauseChristmas() {
+  music.pause();
+}
+
+function volumeChristmas() {
+  music.volume = music.volume >= 0.9 ? 0.2 : music.volume + 0.2;
+}
+</script>
+
 </body>
 </html>
