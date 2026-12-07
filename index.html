@@ -222,7 +222,7 @@ footer {
  <p>Witaj w magicznym świecie Świąt Bożego Narodzenia!</p>
  <p>Niech magia Świąt będzie z Tobą! ❤️</p>
  <button onclick="document.getElementById('count').scrollIntoView()">ODKRYJ MAGIĘ ŚWIĄT</button>
- <button onclick="toggleMusic()">🎵 Włącz muzykę</button>
+ <button onclick="playChristmas()">🎵 Włącz muzykę</button>
 </header>
 
 <div class="lights">
@@ -243,7 +243,7 @@ footer {
  <a href="#prezenty">Prezenty</a>
  <a href="#quiz">Quiz</a>
  <a href="#galeria">Galeria</a>
- <button onclick="toggleMusic()">🎵</button>
+ <button onclick="playChristmas()">🎵 Włącz muzykę</button>
  <button onclick="document.body.classList.toggle('light')">🌙</button>
 </nav>
 
@@ -728,6 +728,23 @@ function nextQuestion(){
  showQuestion();
 }
 showQuestion();
+
+function playChristmas() {
+  const music = document.getElementById("christmasMusic");
+  music.play().catch(error => {
+    console.error("Nie udało się odtworzyć muzyki:", error);
+  });
+}
+
+function pauseChristmas() {
+  const music = document.getElementById("christmasMusic");
+  music.pause();
+}
+
+function volumeChristmas() {
+  const music = document.getElementById("christmasMusic");
+  music.muted = !music.muted;
+}
 
 </script>
 
